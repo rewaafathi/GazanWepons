@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAZAN WEAPONS - Elite NFT Marketplace for Military Assets</title>
+  <link rel="stylesheet" href="src/index.css">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+.login-container, .register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-box, .register-box {
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-box h2, .register-box h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.login-box input, .register-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.login-box button, .register-box button {
+  width: 100%;
+  padding: 12px;
+  background-color: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-box button:hover, .register-box button:hover {
+  background-color: #764ba2;
+}
+
+.marketplace-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.marketplace-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.marketplace-header h1 {
+  font-size: 36px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-card h3 {
+  margin-bottom: 10px;
+  color: #667eea;
+}
+
+.product-card p {
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.product-card button {
+  width: 100%;
+  padding: 10px;
+  background-color: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.product-card button:hover {
+  background-color: #764ba2;
+}
+
+nav {
+  background-color: #333;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #667eea;
+}
+</style>
+
+</head>
+
+
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-section">
+        <img src="logo.png" alt="GAZAN WEAPONS Logo" class="logo" />
+        <h1>GAZAN WEAPONS</h1>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>The Premier NFT Marketplace for Military Weapons & Equipment</h2>
+      <p>Discover exclusive digital assets, historic weapons, and participate in live auctions featuring famous personalities' collections.</p>
+      <button onclick="location.href='register.html'" class="cta-button">Get Started</button>
+    </div>
+  </section>
+
+  <main>
+    <section class="categories">
+      <h2>Browse by Category</h2>
+      <div class="category-cards">
+        <div class="category-card">
+          <h3>🔫 Weapons</h3>
+          <p>Explore a wide range of digital weapon NFTs from pistols to rifles.</p>
+          <a href="#weapons">Browse Weapons</a>
+        </div>
+        <div class="category-card">
+          <h3>🎖️ Military Equipment</h3>
+          <p>Tactical gear, combat vests, helmets, and more military assets.</p>
+          <a href="#equipment">Browse Equipment</a>
+        </div>
+        <div class="category-card">
+          <h3>⭐ Famous Weapons Auction</h3>
+          <p>Exclusive auctions of weapons owned by historical figures and celebrities.</p>
+          <a href="auction.html">View Auctions</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-products">
+  <h2>Featured Products & Actions</h2>
+  
+  <!-- زر Connect Wallet -->
+  <div style="text-align: center; margin: 20px 0;">
+    <button id="wallet-btn" onclick="connectWalletClick()" 
+            style="padding: 12px 30px; background: #667eea; color: white; 
+                   border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+      Connect Wallet
+    </button>
+  </div>
+
+  <!-- Mint NFT Section -->
+  <div class="action-card" id="mint-section" style="display: none; background: #f9f9f9; padding: 30px; border-radius: 10px; margin: 20px 0;">
+    <h3>🔨 Mint New Weapon NFT</h3>
+    <input type="text" id="mint-uri" placeholder="Enter image URL (IPFS or HTTP)" 
+           style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px;">
+    <button onclick="mintNFTClick()" style="width: 100%; padding: 12px; background: #667eea; 
+                                            color: white; border: none; border-radius: 5px; cursor: pointer;">
+      Create NFT
+    </button>
+  </div>
+
+  <!-- List NFT Section -->
+  <div class="action-card" id="list-section" style="display: none; background: #f9f9f9; padding: 30px; border-radius: 10px; margin: 20px 0;">
+    <h3>📋 List NFT for Sale</h3>
+    <input type="number" id="list-tokenid" placeholder="Token ID" 
+           style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px;">
+    <input type="number" id="list-price" placeholder="Price (ETH)" step="0.01"
+           style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px;">
+    <button onclick="listNFTClick()" style="width: 100%; padding: 12px; background: #667eea; 
+                                            color: white; border: none; border-radius: 5px; cursor: pointer;">
+      List for Sale
+    </button>
+  </div>
+
+  <!-- Buy NFT Section -->
+  <div class="action-card" id="buy-section" style="display: none; background: #f9f9f9; padding: 30px; border-radius: 10px; margin: 20px 0;">
+    <h3>🛒 Marketplace - Available NFTs</h3>
+    <div id="marketplace" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+      <!-- NFTs will load here -->
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div style="display: flex; gap: 10px; margin: 30px 0; justify-content: center;">
+    <button onclick="showMintSection()" style="padding: 10px 20px; background: #667eea; color: white; 
+                                               border: none; border-radius: 5px; cursor: pointer;">
+      🔨 Mint
+    </button>
+    <button onclick="showListSection()" style="padding: 10px 20px; background: #667eea; color: white; 
+                                               border: none; border-radius: 5px; cursor: pointer;">
+      📋 List
+    </button>
+    <button onclick="showBuySection()" style="padding: 10px 20px; background: #667eea; color: white; 
+                                              border: none; border-radius: 5px; cursor: pointer;">
+      🛒 Buy
+    </button>
+  </div>
+
+  <!-- Original Products (keep these) -->
+  <div class="product-list">
+    <article class="product-card">
+      <div class="badge">Exclusive Auction</div>
+      <img src="pistol.png" alt="Historic Pistol" />
+      <h3>Historic Pistol of Yahya Sinwar</h3>
+      <p class="description">This legendary pistol was notably featured in photographs associated with Yahya Sinwar.</p>
+      <p class="price"><strong>Current Bid:</strong> 4.7 ETH</p>
+      <a href="auction.html" class="btn-primary">View Auction</a>
+    </article>
+  </div>
+</section>
+
+
+    <section class="features">
+      <h2>Why Choose GAZAN WEAPONS?</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="icon">🔒</span>
+          <h3>Blockchain Security</h3>
+          <p>All transactions secured via smart contracts on Ethereum blockchain.</p>
+        </div>
+        <div class="feature-item">
+          <span class="icon">🎯</span>
+          <h3>Verified Authenticity</h3>
+          <p>Every NFT is verified and comes with complete ownership history.</p>
+        </div>
+        <div class="feature-item">
+          <span class="icon">⚡</span>
+          <h3>Live Auctions</h3>
+          <p>Participate in real-time auctions for exclusive and rare items.</p>
+        </div>
+        <div class="feature-item">
+          <span class="icon">💎</span>
+          <h3>Premium Collection</h3>
+          <p>Access weapons owned by famous personalities and historical figures.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Ready to Start Your Collection?</h2>
+      <p>Join thousands of collectors worldwide on the leading military NFT marketplace.</p>
+      <button onclick="location.href='register.html'" class="cta-button-large">Create Account Now</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>GAZAN WEAPONS</h4>
+        <p>The premier NFT marketplace for military weapons and equipment.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a><br />
+        <a href="register.html">Register</a><br />
+        <a href="login.html">Login</a>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <a href="#">Help Center</a><br />
+        <a href="#">Terms of Service</a><br />
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2025 GAZAN WEAPONS. All rights reserved.</p>
+  </footer>
+<!-- اولاً: ethers library -->
+<script src="https://cdn.jsdelivr.net/npm/web3@4.0.1/dist/web3.min.js"></script>
+
+<!-- ثانياً: تطبيقك -->
+<script src="src/app.js"></script>
+</body>
+</html>

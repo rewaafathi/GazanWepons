@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GAZAN WEAPONS - Auction</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="GAZAN WEAPONS Logo" class="logo" />
+    <h1>GAZAN WEAPONS</h1>
+    <nav>
+      <a href="index.html">Home</a> |
+      <a href="register.html">Register</a> |
+      <a href="login.html">Login</a> |
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Auction for Historic Pistol of Yahya Sinwar</h2>
+    <p>Current Highest Bid: 4.7 ETH</p>
+    <p>Time Left: <span id="timer">00:10:15</span></p>
+    <form id="bidForm">
+      <label for="bidAmount">Your Bid (ETH):</label><br />
+      <input type="number" id="bidAmount" name="bidAmount" min="4.8" step="0.1" required /><br />
+      <button type="submit">Place Bid</button>
+    </form>
+  </main>
+  <footer>
+    <p>&copy; 2025 GAZAN WEAPONS. All rights reserved.</p>
+  </footer>
+
+<script>
+  // Simple countdown timer for demonstration (10 minutes)
+  let timerDisplay = document.getElementById('timer');
+  let time = 10 * 60; // 10 minutes in seconds
+
+  function updateTimer() {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+    timerDisplay.textContent = `00:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+    if (time > 0) time--;
+  }
+  setInterval(updateTimer, 1000);
+
+  document.getElementById('bidForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    let bidAmount = parseFloat(document.getElementById('bidAmount').value);
+    alert(`Bid of ${bidAmount} ETH placed! (Simulation)`);
+  });
+</script>
+</body>
+</html>

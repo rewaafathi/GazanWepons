@@ -1,0 +1,152 @@
+/* ---------- Modern Glassmorphism Base ---------- */
+html {
+  scroll-behavior: smooth;
+  background: radial-gradient(circle at 25% 35%, #232a36 0%, #131722 100%);
+}
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', 'Cairo', Arial, sans-serif;
+  color: #e5edf3;
+  font-size: 17px;
+  line-height: 1.6;
+  background: transparent;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* -------- Scrollbar -------- */
+::-webkit-scrollbar {
+  width: 8px;
+  background: #181d25;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(160deg, #61e8fe 20%, #faffb1 100%);
+  border-radius: 12px;
+}
+
+/* -------- Links -------- */
+a {
+  color: #3fdbfa;
+  text-decoration: none;
+  transition: color .17s, text-shadow .12s;
+  font-weight: 500;
+}
+a:hover,
+a:focus {
+  color: #faffb1;
+  text-shadow: 0 0 10px #faffb144;
+}
+
+/* -------- Headings -------- */
+h1, h2, h3, h4, h5 {
+  margin-top: 0;
+  font-family: 'Segoe UI Semibold', 'Cairo', Arial;
+  letter-spacing: .7px;
+}
+h1 {
+  font-size: 2.4rem;
+  color: #faffb1;
+  text-shadow: 0px 2px 16px #61e8fe33;
+}
+h2 {
+  color: #e3f7fe;
+  font-size: 1.48rem;
+  margin-bottom: 8px;
+}
+h3 {
+  color: #61e8fe;
+}
+
+/* ---------- Form Elements ---------- */
+input, textarea, select {
+  border-radius: 8px;
+  border: 2px solid #21293a;
+  padding: 10px 14px;
+  background: #1b202b90;
+  color: #e5edf3;
+  transition: border .17s;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #61e8fe;
+  outline: none;
+}
+
+/* ---------- Buttons ---------- */
+button, .btn, input[type="submit"] {
+  background: linear-gradient(90deg, #faffb1 60%, #61e8fe 120%);
+  color: #232a36;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.09rem;
+  padding: 11px 28px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 12px #66e3fa25;
+  margin: 12px 0 0 0;
+  transition: background .16s, color .14s, box-shadow .11s;
+}
+button:hover, .btn:hover, input[type="submit"]:hover {
+  background: #61e8fe;
+  color: #282932;
+  box-shadow: 0 4px 20px #61e8fe33, 0 4px 14px #faffb144;
+}
+
+/* ---------- Responsive Images ---------- */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 2px 20px #1b202b50;
+  margin-bottom: 11px;
+}
+
+/* ---------- Card/Glass Panels ---------- */
+.card, .glass, .main-content, section {
+  background: rgba(32, 41, 57, 0.74);
+  backdrop-filter: blur(8px);
+  border-radius: 19px;
+  box-shadow: 0 4px 24px #1b202b52, 0 2px 4px #61e8fe29;
+  padding: 28px 32px;
+  margin: 26px auto;
+  max-width: 1100px;
+  border: 1.4px solid #28314340;
+}
+
+/* ---------- Modern Footer ---------- */
+footer {
+  color: #cbeaff;
+  background: linear-gradient(90deg, #232a36 70%, #61e8fe 100%);
+  text-align: center;
+  padding: 23px 0 15px 0;
+  border-top: 1.5px solid #1c222b70;
+  border-radius: 24px 24px 0 0;
+  font-size: 1.07rem;
+  margin-top: 35px;
+}
+
+/* ---------- Responsive for Mobile ---------- */
+@media (max-width: 790px) {
+  .card, .glass, .main-content, section {
+    padding: 16px 6vw;
+    margin: 13px 0;
+  }
+  footer {
+    padding: 13px 0 5px 0;
+    font-size: .99rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .card, .glass, .main-content, section {
+    padding: 6px 1vw;
+    margin: 7px 0;
+  }
+}
